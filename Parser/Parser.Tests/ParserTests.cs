@@ -21,7 +21,7 @@ namespace Parser.Tests
             [Fact]
             public async Task Parse_ValidCsv_Returns200WithParsedRows()
             {
-                var content = Convert.ToBase64String(Encoding.UTF8.GetBytes("a,b\n1,2"));
+                var content = Convert.ToBase64String(Encoding.UTF8.GetBytes("col1,col2\n11,12"));
 
                 var response = await _client.PostAsJsonAsync("/api/v1/parse-content", new { type = "CSV", content });
 
@@ -33,7 +33,7 @@ namespace Parser.Tests
             [Fact]
             public async Task Parse_ValidInternalJson_Returns200WithParsedRows()
             {
-                var jsonContent = """{"header":["value1","value2"],"body":[["11","12"],["21","22"]]}""";
+                var jsonContent = """{"header":["col1","col2"],"body":[["11","12"],["21","22"]]}""";
                 var content = Convert.ToBase64String(Encoding.UTF8.GetBytes(jsonContent));
 
                 var response = await _client.PostAsJsonAsync("/api/v1/parse-content", new { type = "INTERNAL_JSON", content });
@@ -41,7 +41,7 @@ namespace Parser.Tests
                 Assert.Equal(HttpStatusCode.OK, response.StatusCode);
                 var body = await response.Content.ReadFromJsonAsync<ParseResponse>();
                 Assert.Equal(2, body!.Rows);
-                Assert.Equal("11", body.Content[0]["value1"]);
+                Assert.Equal("11", body.Content[0]["col1"]);
             }
 
             [Fact]

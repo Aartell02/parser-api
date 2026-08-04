@@ -16,16 +16,6 @@ namespace Parser.Tests
         }
 
         [Fact]
-        public void Payload_ShouldThrowExceptionForInvalidBase64Content()
-        {
-            string invalidBase64Content = "InvalidBase64String";
-            Assert.Throws<PayloadInvalidContentException>(() =>
-            {
-                var payload = Payload.Create("CSV", invalidBase64Content);
-            });
-        }
-
-        [Fact]
         public void Payload_ShouldThrowExceptionForInvalidType()
         {
             string validBase64Content = Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes("Hello, World!"));
@@ -36,9 +26,18 @@ namespace Parser.Tests
         }
 
         [Fact]
+        public void Payload_ShouldThrowExceptionForInvalidBase64Content()
+        {
+            string invalidBase64Content = "InvalidBase64String";
+            Assert.Throws<PayloadInvalidContentException>(() =>
+            {
+                var payload = Payload.Create("CSV", invalidBase64Content);
+            });
+        }
+        [Fact]
         public void Parse_Csv_ThrowsExceptionForMismatchedColumnCount()
         {
-            string csvContent = "id,name\n1,Jan,Extra";
+            string csvContent = "col1,col2\n1,2,3";
             var encodedContent = Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes(csvContent));
             var payload = Payload.Create("CSV", encodedContent);
 

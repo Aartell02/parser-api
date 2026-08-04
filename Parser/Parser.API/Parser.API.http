@@ -5,12 +5,12 @@ Accept: application/json
 Content-Type: application/json
 
 {
-  "type": "CSV",
+  "type": "csv",
   "content": "dmFsdWUxLHZhbHVlMix2YWx1ZTMsdmFsdWU0CjExLDEyLDEzLDE0CjIxLDIyLDIzLDI0CjMxLDMyLDMzLDM0"
 }
 
 ###
-//value1,value2,value3,value4
+//col1,col2,col3,col4
 //11,12,13,14
 //21,22,23,24
 //31,32,33,34
@@ -28,7 +28,7 @@ Content-Type: application/json
 
 ###
 //{
-//  "header": ["value1", "value2", "value3"],
+//  "header": ["col1", "col2", "col3"],
 //  "body": [
 //   ["11", "12",  "13"],
 //    ["21", "22", "23"]
