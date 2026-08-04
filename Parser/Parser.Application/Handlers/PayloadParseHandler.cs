@@ -13,7 +13,7 @@ namespace Parser.Application.Handlers
 
             var parseResult = payload.Parse();
 
-            return await Task.FromResult(new ParseResponse(parseResult.Status, parseResult.RowsAffected, parseResult.Content));
+            return await Task.FromResult(new ParseResponse(parseResult.Status, parseResult.Rows, parseResult.Content));
         }
     }
 }

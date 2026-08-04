@@ -27,7 +27,7 @@ namespace Parser.Tests
 
                 Assert.Equal(HttpStatusCode.OK, response.StatusCode);
                 var body = await response.Content.ReadFromJsonAsync<ParseResponse>();
-                Assert.Equal(1, body!.RowsAffected);
+                Assert.Equal(1, body!.Rows);
             }
 
             [Fact]

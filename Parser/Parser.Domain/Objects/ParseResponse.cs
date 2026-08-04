@@ -7,6 +7,7 @@ namespace Parser.Domain.Objects
         public PayloadStatus Status { get; }
         public int Rows{ get; }
         public IReadOnlyList<IReadOnlyDictionary<string, string?>> Content { get; }
+        public string? ErrorMessage {get; set; }
 
         public ParseResponse(PayloadStatus status, int rows, IReadOnlyList<IReadOnlyDictionary<string, string?>> content)
         {
