@@ -31,14 +31,28 @@ namespace Parser.Tests
             }
 
             [Fact]
+            public async Task Parse_ValidInternalJson_Returns200WithParsedRows()
+            {
+                var jsonContent = """{"header":["value1","value2"],"body":[["11","12"],["21","22"]]}""";
+                var content = Convert.ToBase64String(Encoding.UTF8.GetBytes(jsonContent));
+
+                var response = await _client.PostAsJsonAsync("/api/v1/parse-content", new { type = "INTERNAL_JSON", content });
+
+                Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+                var body = await response.Content.ReadFromJsonAsync<ParseResponse>();
+                Assert.Equal(2, body!.Rows);
+                Assert.Equal("11", body.Content[0]["value1"]);
+            }
+
+            [Fact]
             public async Task Parse_InvalidType_Returns400WithErrorBody()
             {
                 var response = await _client.PostAsJsonAsync("/api/v1/parse-content", new { type = "XML", content = "InvalidContent - Shouldn't even get to this one." });
 
                 Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
 
-                var body = await response.Content.ReadFromJsonAsync<Dictionary<string, string>>();
-                Assert.Equal("Invalid type: 'XML'", body!["error"]);
+                var body = await response.Content.ReadFromJsonAsync<ParseResponse>();
+                Assert.Equal("Invalid type: 'XML'", body!.ErrorMessage);
             }
 
             [Fact]
@@ -47,8 +61,8 @@ namespace Parser.Tests
                 var response = await _client.PostAsJsonAsync("/api/v1/parse-content", new { type = "CSV", content = "InvalidBase64" });
                 Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
 
-                var body = await response.Content.ReadFromJsonAsync<Dictionary<string, string>>();
-                Assert.Equal("Content is not a valid Base64 string.", body!["error"]);
+                var body = await response.Content.ReadFromJsonAsync<ParseResponse>();
+                Assert.Equal("Content is not a valid Base64 string.", body!.ErrorMessage);
             }
         }
     }

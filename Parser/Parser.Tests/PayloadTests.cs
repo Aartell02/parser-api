@@ -35,6 +35,24 @@ namespace Parser.Tests
             });
         }
 
+        [Fact]
+        public void Parse_Csv_ThrowsExceptionForMismatchedColumnCount()
+        {
+            string csvContent = "id,name\n1,Jan,Extra";
+            var encodedContent = Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes(csvContent));
+            var payload = Payload.Create("CSV", encodedContent);
 
+            Assert.Throws<PayloadInvalidContentException>(() => payload.Parse());
+        }
+
+        [Fact]
+        public void Parse_InternalJson_ThrowsExceptionForMalformedJson()
+        {
+            string invalidJsonContent = "{ this is not valid json";
+            var encodedContent = Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes(invalidJsonContent));
+            var payload = Payload.Create("INTERNAL_JSON", encodedContent);
+
+            Assert.Throws<PayloadInvalidContentException>(() => payload.Parse());
+        }
     }
 }
