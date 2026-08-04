@@ -3,7 +3,7 @@
 ## Uruchomienie
 
 ```bash
-dotnet restore
+dotnet restore Parser/Parser.API
 dotnet run --project Parser/Parser.API
 ```
 
