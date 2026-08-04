@@ -1,0 +1,24 @@
+@parser_api_HostAddress = http://localhost:5293
+
+POST {{parser_api_HostAddress}}/api/v1/parse-content
+Accept: application/json
+Content-Type: application/json
+
+{
+  "type": "CSV",
+  "content": "aWQsbmFtZSxlbWFpbCxjaXR5CjEsSmFuIEtvd2Fsc2tpLGphbkBleGFtcGxlLnBsLEdkYW5zawoyLEFubmEgTm93YWssYW5uYUBleGFtcGxlLnBsLEdkeW5pYQozLFBpb3RyIFdpc25pZXdza2kscGlvdHJAZXhhbXBsZS5wbCxQdWNrCg=="
+}
+
+###
+@parser_api_HostAddress = http://localhost:5293
+
+POST {{parser_api_HostAddress}}/api/v1/parse-content
+Accept: application/json
+Content-Type: application/json
+
+{
+  "type": "INTERNAL_JSON",
+  "content": "ewogICJoZWFkZXIiOiBbImlkIiwgIm5hbWUiLCAiZW1haWwiXSwKICAiYm9keSI6IFsKICAgIFsiMSIsICJKYW4iLCAgImphbkB4LnBsIl0sCiAgICBbIjIiLCAiQW5uYSIsICJhbm5hQHgucGwiXQogIF0KfQ=="
+}
+
+###
