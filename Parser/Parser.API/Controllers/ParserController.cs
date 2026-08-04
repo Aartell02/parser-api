@@ -1,7 +1,7 @@
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using Parser.Application.Commands;
-using Parser.Application.Dtos;
+using Parser.Domain.Objects;
 
 namespace Parser.API.Controllers
 {
@@ -10,7 +10,7 @@ namespace Parser.API.Controllers
     public class ParserController(IMediator mediator) : ControllerBase
     {
         [HttpPost]
-        [ProducesResponseType(typeof(ParseResponseDto), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ParseResponse), StatusCodes.Status200OK)]
         public async Task<IActionResult> Parse([FromBody] PayloadParseCommand request)
         {
             var response = await mediator.Send(request);

@@ -1,38 +1,55 @@
-using Parser.Domain.Aggregates;
-using Parser.Domain.Exceptions;
+﻿using Microsoft.AspNetCore.Mvc.Testing;
+using Parser.API;
+using Parser.Domain.Objects;
+using System.Net;
+using System.Net.Http.Json;
+using System.Text;
 
 namespace Parser.Tests
 {
     public class ParserTests
     {
-        [Fact]
-        public void Payload_ShouldDecodeContentOnCreate()
+        public class ParserEndpointTests : IClassFixture<WebApplicationFactory<Program>>
         {
-            string originalContent = "Hello, World!";
-            var encodedContent = Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes(originalContent));
-            var payload = Payload.Create("CSV", encodedContent);
+            private readonly HttpClient _client;
 
-            Assert.Equal(originalContent, payload.Content);
-        }
-
-        [Fact]
-        public void Payload_ShouldThrowExceptionForInvalidBase64Content()
-        {
-            string invalidBase64Content = "InvalidBase64String";
-            Assert.Throws<PayloadInvalidContentException>(() =>
+            public ParserEndpointTests(WebApplicationFactory<Program> factory)
             {
-                var payload = Payload.Create("CSV", invalidBase64Content);
-            });
-        }
+                _client = factory.CreateClient();
+            }
 
-        [Fact]
-        public void Payload_ShouldThrowExceptionForInvalidType()
-        {
-            string validBase64Content = Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes("Hello, World!"));
-            Assert.Throws<PayloadInvalidTypeException>(() =>
+            [Fact]
+            public async Task Parse_ValidCsv_Returns200WithParsedRows()
             {
-                var payload = Payload.Create("INVALID_TYPE", validBase64Content);
-            });
+                var content = Convert.ToBase64String(Encoding.UTF8.GetBytes("a,b\n1,2"));
+
+                var response = await _client.PostAsJsonAsync("/api/v1/parse-content", new { type = "CSV", content });
+
+                Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+                var body = await response.Content.ReadFromJsonAsync<ParseResponse>();
+                Assert.Equal(1, body!.RowsAffected);
+            }
+
+            [Fact]
+            public async Task Parse_InvalidType_Returns400WithErrorBody()
+            {
+                var response = await _client.PostAsJsonAsync("/api/v1/parse-content", new { type = "XML", content = "InvalidContent - Shouldn't even get to this one." });
+
+                Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+
+                var body = await response.Content.ReadFromJsonAsync<Dictionary<string, string>>();
+                Assert.Equal("Invalid type: 'XML'", body!["error"]);
+            }
+
+            [Fact]
+            public async Task Parse_InvalidBase64Content_Returns400WithErrorBody()
+            {
+                var response = await _client.PostAsJsonAsync("/api/v1/parse-content", new { type = "CSV", content = "InvalidBase64" });
+                Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+
+                var body = await response.Content.ReadFromJsonAsync<Dictionary<string, string>>();
+                Assert.Equal("Content is not a valid Base64 string.", body!["error"]);
+            }
         }
     }
 }

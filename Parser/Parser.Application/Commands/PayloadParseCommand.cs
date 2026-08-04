@@ -1,7 +1,7 @@
 ﻿using MediatR;
-using Parser.Application.Dtos;
+using Parser.Domain.Objects;
 
 namespace Parser.Application.Commands
 {
-    public record PayloadParseCommand(string Type, string Content) : IRequest<ParseResponseDto>;
+    public record PayloadParseCommand(string Type, string Content) : IRequest<ParseResponse>;
 }
