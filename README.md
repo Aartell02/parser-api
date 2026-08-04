@@ -11,6 +11,8 @@ API domyślnie startuje pod adresem `http://localhost:5293` (profil `http`) lub 
 
 W środowisku `Development` dostępny jest Swagger UI pod `/swagger`.
 
+Gotowe przykłady żądań (CSV i INTERNAL_JSON) znajdują się w [Parser.API.http](Parser/Parser.API/Parser.API.http).
+
 ## Architektura
 
 Rozwiązanie jest podzielone zgodnie z podejściem Clean Architecture:
@@ -90,8 +92,6 @@ Nieprawidłowy typ, niepoprawny Base64 lub niespójne dane (np. liczba kolumn w 
   "errorMessage": "<opis błędu>"
 }
 ```
-
-Gotowe przykłady żądań (CSV i INTERNAL_JSON) znajdują się w [Parser.API.http](Parser/Parser.API/Parser.API.http).
 
 ## Testy
 
